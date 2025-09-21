@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Adivina el Número</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    #mensaje {
+      margin-top: 20px;
+      font-weight: bold;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Juego: Adivina el Número</h1>
+  <p>He pensado un número entre 1 y 100. ¡Adivínalo!</p>
+  
+  <input type="number" id="entrada" placeholder="Escribe tu número" />
+  <button onclick="adivinar()">Probar</button>
+  
+  <p id="mensaje"></p>
+  
+  <script>
+    let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+    
+    function adivinar() {
+      let entrada = document.getElementById("entrada").value;
+      let mensaje = document.getElementById("mensaje");
+      
+      if (!entrada) {
+        mensaje.textContent = "⚠️ Ingresa un número válido.";
+        return;
+      }
+      
+      entrada = parseInt(entrada);
+      
+      if (entrada === numeroSecreto) {
+        mensaje.textContent = "🎉 ¡Correcto! Adivinaste el número.";
+      } else if (entrada < numeroSecreto) {
+        mensaje.textContent = "📉 El número es más grande.";
+      } else {
+        mensaje.textContent = "📈 El número es más pequeño.";
+      }
+    }
+  </script>
+</body>
+</html>
